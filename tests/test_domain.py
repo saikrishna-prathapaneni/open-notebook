@@ -393,7 +393,7 @@ class TestEpisodeProfile:
         ):
             EpisodeProfile(
                 name="Test",
-                speaker_config="default",
+                speaker_config="speaker_profile:default",
                 outline_provider="openai",
                 outline_model="gpt-4",
                 transcript_provider="openai",
@@ -408,7 +408,7 @@ class TestEpisodeProfile:
         ):
             EpisodeProfile(
                 name="Test",
-                speaker_config="default",
+                speaker_config="speaker_profile:default",
                 outline_provider="openai",
                 outline_model="gpt-4",
                 transcript_provider="openai",
@@ -420,7 +420,7 @@ class TestEpisodeProfile:
         # Test valid segment count
         profile = EpisodeProfile(
             name="Test",
-            speaker_config="default",
+            speaker_config="speaker_profile:default",
             outline_provider="openai",
             outline_model="gpt-4",
             transcript_provider="openai",

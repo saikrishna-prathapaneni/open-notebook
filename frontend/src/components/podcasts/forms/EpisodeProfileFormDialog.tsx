@@ -72,7 +72,7 @@ export function EpisodeProfileFormDialog({
   const { data: languages = [] } = useLanguages()
 
   const getDefaults = useCallback((): EpisodeProfileFormValues => {
-    const firstSpeaker = speakerProfiles[0]?.name ?? ''
+    const firstSpeaker = speakerProfiles[0]?.id ?? ''
 
     if (initialData) {
       return {
@@ -217,7 +217,7 @@ export function EpisodeProfileFormDialog({
                     </SelectTrigger>
                     <SelectContent title={t.podcasts.speakerProfile}>
                       {speakerProfiles.map((profile) => (
-                        <SelectItem key={profile.id} value={profile.name}>
+                        <SelectItem key={profile.id} value={profile.id}>
                           {profile.name}
                         </SelectItem>
                       ))}

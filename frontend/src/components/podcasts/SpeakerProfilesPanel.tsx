@@ -89,7 +89,7 @@ export function SpeakerProfilesPanel({
       ) : (
         <div className="space-y-4">
           {sortedProfiles.map((profile) => {
-            const usageCount = usage[profile.name] ?? 0
+            const usageCount = usage[profile.id] ?? 0
             const deleteDisabled = usageCount > 0
             const unconfigured = needsModelSetup(profile)
 

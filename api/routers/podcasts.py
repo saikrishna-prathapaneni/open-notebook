@@ -47,7 +47,7 @@ async def generate_podcast(request: PodcastGenerationRequest):
     try:
         job_id = await PodcastService.submit_generation_job(
             episode_profile_name=request.episode_profile,
-            speaker_profile_name=request.speaker_profile,
+            speaker_profile_id=request.speaker_profile,
             episode_name=request.episode_name,
             notebook_id=request.notebook_id,
             content=request.content,
@@ -228,14 +228,14 @@ async def retry_podcast_episode(episode_id: str):
 
         # Extract params for re-submission
         ep_profile_name = episode.episode_profile.get("name")
-        sp_profile_name = episode.speaker_profile.get("name")
+        sp_profile_id = episode.speaker_profile.get("id")
         episode_name = episode.name
         content = episode.content
 
-        if not ep_profile_name or not sp_profile_name:
+        if not ep_profile_name or not sp_profile_id:
             raise HTTPException(
                 status_code=400,
-                detail="Cannot retry: episode or speaker profile name missing from stored data",
+                detail="Cannot retry: episode or speaker profile ID missing from stored data",
             )
 
         # Delete audio file if any
@@ -253,7 +253,7 @@ async def retry_podcast_episode(episode_id: str):
         # Submit a new job
         job_id = await PodcastService.submit_generation_job(
             episode_profile_name=ep_profile_name,
-            speaker_profile_name=sp_profile_name,
+            speaker_profile_id=sp_profile_id,
             episode_name=episode_name,
             content=content,
         )

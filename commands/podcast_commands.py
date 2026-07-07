@@ -88,13 +88,15 @@ async def generate_podcast_command(
                 f"Episode profile '{input_data.episode_profile}' not found"
             )
 
-        speaker_profile = await SpeakerProfile.get_by_name(
-            episode_profile.speaker_config
+        speaker_profile_result = await repo_query(
+            "SELECT * FROM $id",
+            {"id": ensure_record_id(episode_profile.speaker_config)},
         )
-        if not speaker_profile:
+        if not speaker_profile_result:
             raise ValueError(
                 f"Speaker profile '{episode_profile.speaker_config}' not found"
             )
+        speaker_profile = SpeakerProfile(**speaker_profile_result[0])
 
         logger.info(f"Loaded episode profile: {episode_profile.name}")
         logger.info(f"Loaded speaker profile: {speaker_profile.name}")

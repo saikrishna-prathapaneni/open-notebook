@@ -36,12 +36,12 @@ All inherit from `ObjectModel` (SurrealDB base class with table_name and save/lo
 
 #### EpisodeProfile
 - `outline_llm`/`transcript_llm`: Optional `record<model>` references (replace legacy `outline_provider`/`outline_model`/`transcript_provider`/`transcript_model` strings).
+- `speaker_config`: Optional `record<speaker_profile>` reference (replaces legacy name string).
 - `language`: Optional BCP 47 locale code for podcast language (e.g. `pt-BR`, `en-US`).
 - Legacy fields kept as optional for migration compatibility.
 - `nullable_fields` ClassVar lists fields that may be null in the database.
 - `num_segments` validated between 3 and 20.
-- References `speaker_config` by name.
-- `_prepare_save_data()` converts `outline_llm`/`transcript_llm` to RecordID before save.
+- `_prepare_save_data()` converts `outline_llm`/`transcript_llm`/`speaker_config` to RecordID before save.
 - `resolve_outline_config()` / `resolve_transcript_config()` resolve model references via `_resolve_model_config()`. Raise ValueError if not set.
 - `get_by_name()` async query.
 

@@ -1,0 +1,7 @@
+-- Migration 16 rollback: Revert speaker_config back to string
+
+-- 1. Convert record IDs back to name strings
+UPDATE episode_profile SET speaker_config = (SELECT VALUE name FROM speaker_profile WHERE id = $parent.speaker_config LIMIT 1)[0];
+
+-- 2. Restore original field type
+DEFINE FIELD OVERWRITE speaker_config ON TABLE episode_profile TYPE string;

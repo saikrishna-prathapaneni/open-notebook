@@ -13,7 +13,7 @@ class EpisodeProfileResponse(BaseModel):
     id: str
     name: str
     description: str
-    speaker_config: str
+    speaker_config: Optional[str] = None
     outline_llm: Optional[str] = None
     transcript_llm: Optional[str] = None
     language: Optional[str] = None
@@ -82,7 +82,7 @@ async def get_episode_profile(profile_name: str):
 class EpisodeProfileCreate(BaseModel):
     name: str = Field(..., description="Unique profile name")
     description: str = Field("", description="Profile description")
-    speaker_config: str = Field(..., description="Reference to speaker profile name")
+    speaker_config: str = Field(..., description="Speaker profile record ID")
     outline_llm: Optional[str] = Field(None, description="Model record ID for outline")
     transcript_llm: Optional[str] = Field(
         None, description="Model record ID for transcript"

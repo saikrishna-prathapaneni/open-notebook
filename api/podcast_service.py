@@ -36,7 +36,7 @@ class PodcastService:
     @staticmethod
     async def submit_generation_job(
         episode_profile_name: str,
-        speaker_profile_name: str,
+        speaker_profile_id: str,
         episode_name: str,
         notebook_id: Optional[str] = None,
         content: Optional[str] = None,
@@ -50,9 +50,10 @@ class PodcastService:
                 raise ValueError(f"Episode profile '{episode_profile_name}' not found")
 
             # Validate speaker profile exists
-            speaker_profile = await SpeakerProfile.get_by_name(speaker_profile_name)
-            if not speaker_profile:
-                raise ValueError(f"Speaker profile '{speaker_profile_name}' not found")
+            try:
+                speaker_profile = await SpeakerProfile.get(speaker_profile_id)
+            except Exception:
+                raise ValueError(f"Speaker profile '{speaker_profile_id}' not found")
 
             # Get content from notebook if not provided directly
             if not content and notebook_id:
@@ -78,7 +79,7 @@ class PodcastService:
             # Prepare command arguments
             command_args = {
                 "episode_profile": episode_profile_name,
-                "speaker_profile": speaker_profile_name,
+                "speaker_profile": speaker_profile_id,
                 "episode_name": episode_name,
                 "content": str(content),
                 "briefing_suffix": briefing_suffix,

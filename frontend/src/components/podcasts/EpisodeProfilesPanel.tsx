@@ -46,9 +46,9 @@ interface EpisodeProfilesPanelProps {
 
 function findSpeakerSummary(
   speakerProfiles: SpeakerProfile[],
-  speakerName: string
+  speakerId: string
 ) {
-  return speakerProfiles.find((profile) => profile.name === speakerName)
+  return speakerProfiles.find((profile) => profile.id === speakerId)
 }
 
 export function EpisodeProfilesPanel({
@@ -239,7 +239,7 @@ export function EpisodeProfilesPanel({
                       </p>
                       <div className="flex items-center gap-2 text-foreground">
                         <Users className="h-4 w-4" />
-                        <span>{profile.speaker_config}</span>
+                        <span>{speakerSummary?.name ?? profile.speaker_config}</span>
                         {speakerSummary?.voice_model ? (
                           <Badge variant="outline" className="text-xs">
                             {modelNameMap[speakerSummary.voice_model] ?? speakerSummary.voice_model}

@@ -45,12 +45,14 @@ class EpisodeProfile(ObjectModel):
         "outline_llm",
         "transcript_llm",
         "language",
+        "speaker_config",
     }
 
     name: str = Field(..., description="Unique profile name")
     description: Optional[str] = Field(None, description="Profile description")
-    speaker_config: str = Field(..., description="Reference to speaker profile name")
-
+    speaker_config: Optional[str] = Field(
+        None, description="Speaker profile record ID"
+    )
     # Legacy fields (kept for migration, app ignores)
     outline_provider: Optional[str] = Field(
         None, description="[Legacy] AI provider for outline generation"
@@ -92,6 +94,8 @@ class EpisodeProfile(ObjectModel):
             data["outline_llm"] = ensure_record_id(data["outline_llm"])
         if data.get("transcript_llm"):
             data["transcript_llm"] = ensure_record_id(data["transcript_llm"])
+        if data.get("speaker_config"):
+            data["speaker_config"] = ensure_record_id(data["speaker_config"])
         return data
 
     async def resolve_outline_config(self) -> Tuple[str, str, dict]:

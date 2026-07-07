@@ -5,7 +5,7 @@ import { Loader2 } from 'lucide-react'
 import { useQueries, useQueryClient } from '@tanstack/react-query'
 
 import { useNotebooks } from '@/lib/hooks/use-notebooks'
-import { useEpisodeProfiles, useGeneratePodcast } from '@/lib/hooks/use-podcasts'
+import { useEpisodeProfiles, useGeneratePodcast, useSpeakerProfiles } from '@/lib/hooks/use-podcasts'
 import { chatApi } from '@/lib/api/chat'
 import { sourcesApi } from '@/lib/api/sources'
 import { notesApi } from '@/lib/api/notes'
@@ -410,6 +410,7 @@ export function GeneratePodcastDialog({ open, onOpenChange }: GeneratePodcastDia
 
   const notebooksQuery = useNotebooks()
   const episodeProfilesQuery = useEpisodeProfiles()
+  const { speakerProfiles } = useSpeakerProfiles(episodeProfilesQuery.episodeProfiles)
   const generatePodcast = useGeneratePodcast()
 
   const notebooks = useMemo(
@@ -924,7 +925,7 @@ export function GeneratePodcastDialog({ open, onOpenChange }: GeneratePodcastDia
                     {selectedEpisodeProfile && (
                       <p className="text-xs text-muted-foreground">
                         {t.podcasts.usesSpeakerProfile}{' '}
-                        <strong>{selectedEpisodeProfile.speaker_config}</strong>
+                        <strong>{speakerProfiles.find(p => p.id === selectedEpisodeProfile.speaker_config)?.name ?? selectedEpisodeProfile.speaker_config}</strong>
                       </p>
                     )}
                   </div>

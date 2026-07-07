@@ -1,0 +1,7 @@
+-- Migration 16: Change speaker_config from name string to record<speaker_profile> reference
+
+-- 1. Data migration: convert existing name strings to record IDs
+UPDATE episode_profile SET speaker_config = (SELECT VALUE id FROM speaker_profile WHERE name = $parent.speaker_config LIMIT 1)[0];
+
+-- 2. Redefine the field type (OVERWRITE replaces the old definition)
+DEFINE FIELD OVERWRITE speaker_config ON TABLE episode_profile TYPE option<record<speaker_profile>>;

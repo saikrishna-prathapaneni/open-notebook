@@ -132,7 +132,7 @@ export function speakerUsageMap(
   const usage: Record<string, number> = {}
 
   for (const profile of speakerProfiles) {
-    usage[profile.name] = 0
+    usage[profile.id] = 0
   }
 
   for (const episodeProfile of episodeProfiles) {
